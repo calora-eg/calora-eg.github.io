@@ -624,7 +624,7 @@
           "تنبيه ذكي عند تجاوز الحد اليومي مع اقتراح التعديل في الوجبات الأخرى دون المساس بها رغماً عنك",
           "زر «ضبط اليوم تلقائياً» لموازنة باقي الوجبات في اليوم كامل عند تعديل وجبة كاملة أو تغيير السعرات"
         ],
-        img: "./previews/plans.png"
+        img: "./previews/meal_editor_edit.png"
       },
       pdf: {
         badge: "هوية عيادتك الاحترافية",
@@ -794,6 +794,13 @@
       setInterval(tick, 1000);
     }
 
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("DOMContentLoaded", () => {
+      if (!window.location.hash) window.scrollTo(0, 0);
+    });
+    window.addEventListener("load", () => {
+      if (!window.location.hash) window.scrollTo(0, 0);
+    });
     startLaunchCountdown();
     loadCount();
   </script>
