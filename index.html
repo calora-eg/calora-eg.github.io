@@ -218,7 +218,7 @@
       <img src="./calora_logo.png" alt="Calora" />
       <nav class="nav-links">
         <a href="#featuresSec">المزايا</a>
-        <a href="#gallerySec">صور من المنصة</a>
+        <a href="#samplePdfSec">نموذج PDF</a>
         <a href="#pricingSec">أسعار الإطلاق</a>
         <a href="#reserveFormBox">الحجز واستطلاع الرأي</a>
       </nav>
@@ -244,7 +244,7 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
           <a href="#reserveFormBox" class="btn-primary">احجز كود خصم 50% الآن</a>
-          <a href="#gallerySec" class="btn-secondary">شاهد المنصة بالصور</a>
+          <a href="#samplePdfSec" class="btn-secondary">تصفّح نموذج PDF (7 أيام)</a>
         </div>
         <div id="liveWaitlistCounter" style="margin-top:10px; font-size:13px; color:#5eead4; font-weight:800;"></div>
       </div>
@@ -252,14 +252,15 @@
       <div class="preview-shell">
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" class="btn-outline active" onclick="showSlide(0, this)">لوحة التحكم</button>
-          <button type="button" class="btn-outline" onclick="showSlide(1, this)">حاسبة 19+ معادلة</button>
-          <button type="button" class="btn-outline" onclick="showSlide(2, this)">الأمان الطبي</button>
-          <button type="button" class="btn-outline" onclick="showSlide(3, this)">الأنظمة والـ PDF</button>
+          <button type="button" class="btn-outline" onclick="showSlide(1, this)">استمارة التقييم</button>
+          <button type="button" class="btn-outline" onclick="showSlide(2, this)">حاسبة 19+ معادلة</button>
+          <button type="button" class="btn-outline" onclick="showSlide(3, this)">الأمان الطبي</button>
           <button type="button" class="btn-outline" onclick="showSlide(4, this)">الموسوعة 661+</button>
+          <button type="button" class="btn-outline" onclick="showSlide(5, this)">المواعيد والمتابعة</button>
         </div>
         <img id="slideImg" src="./previews/dashboard.png" alt="معاينة منصة Calora" onclick="openLightbox(this.src)" />
         <div id="slideCap" style="font-size:12.5px; color:var(--muted); margin-top:10px; text-align:center; font-weight:700;">
-          لوحة التحكم اليومية: متابعة المرضى، التنبيهات الطبية، ومواعيد المتابعة الدورية.
+          لوحة التحكم اليومية وإحصائيات المرضى.
         </div>
       </div>
     </section>
@@ -357,63 +358,6 @@
             <a href="./Calora_Sample_7Day_Plan.pdf" target="_blank" class="btn-primary" style="flex:1;">فتح الكتيّب الكامل (7 أيام PDF)</a>
             <a href="./Calora_Sample_7Day_Plan.pdf" download="Calora_Sample_7Day_Plan.pdf" class="btn-secondary" style="flex:1;">تحميل ملف الـ PDF</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISUAL GALLERY (REAL IN-APP SCREENSHOTS + AD VISUALS) -->
-    <section id="gallerySec" class="panel">
-      <div class="section-head">
-        <span class="pill">صور حقيقية من داخل الموقع + تصاميم الحملة</span>
-        <h2>شاهد الموقع الحقيقي بعينيك</h2>
-        <p>تصفّح لقطات شاشة حقيقية من داخل منصة Calora أثناء العمل الفعلي، مع التصاميم التوضيحية. اضغط على أي صورة للتكبير.</p>
-      </div>
-      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-        <button type="button" class="btn-outline active" id="galTabReal" onclick="switchGalleryTab('real', this)">لقطات حقيقية من داخل الموقع (6)</button>
-        <button type="button" class="btn-outline" id="galTabAds" onclick="switchGalleryTab('ads', this)">صور المزايا التوضيحية (4)</button>
-      </div>
-      <div id="galRealGrid" class="gallery-grid">
-        <div class="gallery-card" onclick="openLightbox('./previews/dashboard.png')">
-          <img src="./previews/dashboard.png" alt="لوحة التحكم اليومية" />
-          <div class="g-cap">لوحة التحكم اليومية وإحصائيات المرضى</div>
-        </div>
-        <div class="gallery-card" onclick="openLightbox('./previews/assessment_form.png')">
-          <img src="./previews/assessment_form.png" alt="استمارة التقييم الأونلاين" />
-          <div class="g-cap">استمارة التقييم الأونلاين للمريض (15 قسماً)</div>
-        </div>
-        <div class="gallery-card" onclick="openLightbox('./previews/calc_results.png')">
-          <img src="./previews/calc_results.png" alt="نتائج الحاسبة السريرية" />
-          <div class="g-cap">الحاسبة العلمية وخطوات الحساب (19+ معادلة)</div>
-        </div>
-        <div class="gallery-card" onclick="openLightbox('./previews/drug_alert_live.png')">
-          <img src="./previews/drug_alert_live.png" alt="تنبيهات الأدوية والتحاليل" />
-          <div class="g-cap">كشف تداخلات الأدوية والتحاليل الحرجة</div>
-        </div>
-        <div class="gallery-card" onclick="openLightbox('./previews/foods_egyptian.png')">
-          <img src="./previews/foods_egyptian.png" alt="الموسوعة المصرية 661+ صنف" />
-          <div class="g-cap">موسوعة 661+ صنف مصري وأورجانيك بالجرام</div>
-        </div>
-        <div class="gallery-card" onclick="openLightbox('./previews/appointments_calendar.png')">
-          <img src="./previews/appointments_calendar.png" alt="تقويم المواعيد والمتابعة" />
-          <div class="g-cap">تقويم المواعيد ومتابعة الوزن كل أسبوعين</div>
-        </div>
-      </div>
-      <div id="galAdsGrid" class="gallery-grid" style="display:none;">
-        <div class="gallery-card" onclick="openLightbox('./showcase/pro_ad_01_before_after.png')">
-          <img src="./showcase/pro_ad_01_before_after.png" alt="قبل وبعد Calora" />
-          <div class="g-cap">توفير ساعات الحساب اليدوي</div>
-        </div>
-        <div class="gallery-card" onclick="openLightbox('./showcase/pro_ad_02_danger_shield.png')">
-          <img src="./showcase/pro_ad_02_danger_shield.png" alt="الأمان الطبي والتحاليل" />
-          <div class="g-cap">كشف تعارضات التحاليل والأدوية</div>
-        </div>
-        <div class="gallery-card" onclick="openLightbox('./showcase/pro_ad_03_pdf_showcase.png')">
-          <img src="./showcase/pro_ad_03_pdf_showcase.png" alt="كتيّب PDF باسمك ولوجوك" />
-          <div class="g-cap">كتيّب PDF باسم عيادتك وشعارك</div>
-        </div>
-        <div class="gallery-card" onclick="openLightbox('./showcase/pro_ad_04_clinic_autopilot.png')">
-          <img src="./showcase/pro_ad_04_clinic_autopilot.png" alt="استقبال المرضى أونلاين" />
-          <div class="g-cap">استقبال بيانات المرضى أونلاين 24 ساعة</div>
         </div>
       </div>
     </section>
@@ -559,11 +503,12 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzvylHnM7z1XnLF3nvoLxbFcIZwOy2BUqQKlAiHEi1xvZQS6DrES7osvNutewhMuTrTvw/exec";
 
     const SLIDES = [
-      { img: "./previews/dashboard.png", cap: "لوحة التحكم اليومية: متابعة المرضى، التنبيهات الطبية، ومواعيد المتابعة الدورية." },
-      { img: "./previews/calculator.png", cap: "حاسبة الاحتياجات: 19+ معادلة طبية للبالغين والأطفال والحوامل والمرضعات." },
-      { img: "./previews/clinical_safety.png", cap: "الأمان الطبي: فحص التحاليل الحرجة وتداخلات الأدوية والأطعمة تلقائياً." },
-      { img: "./previews/plans.png", cap: "محرر الخطط وكتيّب PDF: 661+ صنف مصري مع دمج الأصناف وتصدير PDF باسمك." },
-      { img: "./previews/libraries.png", cap: "الموسوعة والمكتبات: 661+ صنف غذائي + المرجع الطبي الشامل والمكملات." }
+      { img: "./previews/dashboard.png", cap: "لوحة التحكم اليومية وإحصائيات المرضى." },
+      { img: "./previews/assessment_form.png", cap: "استمارة التقييم الأونلاين للمريض (15 قسماً) تُحفظ في ملفه تلقائياً." },
+      { img: "./previews/calc_results.png", cap: "الحاسبة العلمية وخطوات الحساب (19+ معادلة طبية معتمدة)." },
+      { img: "./previews/drug_alert_live.png", cap: "كشف تداخلات الأدوية والتحاليل الحرجة قبل اعتماد الخطة." },
+      { img: "./previews/foods_egyptian.png", cap: "موسوعة 661+ صنف مصري وأورجانيك بالجرام والمقياس المنزلي." },
+      { img: "./previews/appointments_calendar.png", cap: "تقويم المواعيد ومتابعة الوزن كل أسبوعين." }
     ];
 
     function showSlide(i, btn) {
