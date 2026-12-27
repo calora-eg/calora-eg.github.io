@@ -21,9 +21,9 @@
       --gold: #fef08a;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
-      margin: 0;
+      margin: 0; overflow-x: hidden;
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
       background:
         radial-gradient(circle at 85% 6%, rgba(20, 184, 166, 0.18), transparent 36%),
@@ -115,10 +115,45 @@
     .preview-shell {
       background: rgba(7, 13, 24, 0.78); border: 1px solid rgba(45,212,191,0.26);
       border-radius: 20px; padding: 14px; box-shadow: 0 18px 42px rgba(0,0,0,0.45);
+      min-width: 0;
     }
     .preview-shell img {
       width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
-      display: block; height: 340px; object-fit: cover; object-position: top center; cursor: zoom-in;
+      display: block; height: auto; aspect-ratio: 16 / 10; max-height: 360px;
+      object-fit: cover; object-position: top center; cursor: zoom-in;
+    }
+
+    /* Responsive PDF Viewer */
+    .pdf-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; align-items: start; }
+    .pdf-viewer-card {
+      background: rgba(7,13,24,0.85); border: 1px solid rgba(45,212,191,0.3);
+      border-radius: 18px; padding: 12px; min-width: 0;
+    }
+    .pdf-nav-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .pdf-canvas-wrap {
+      width: 100%; background: #ffffff; border-radius: 12px; overflow: hidden;
+      min-height: 260px; display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    #pdfCanvas { width: 100%; height: auto; display: block; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .pdf-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 10px 10px 44px; }
+      .panel { padding: 18px 14px; border-radius: 18px; margin-bottom: 18px; }
+      .countdown-bar { top: 4px; padding: 6px 10px; gap: 6px; border-radius: 12px; }
+      .cd-title { font-size: 11.5px; width: 100%; text-align: center; }
+      .cd-unit { min-width: 40px; padding: 3px 6px; }
+      .cd-num { font-size: 14px; }
+      .topbar { padding: 12px 14px; gap: 10px; justify-content: center; text-align: center; margin-bottom: 16px; }
+      .nav-links { justify-content: center; gap: 10px 14px; font-size: 12.5px; width: 100%; }
+      .features-grid, .plans-grid, .form-grid, .poll-chips { grid-template-columns: 1fr; }
+      .hero-cta-row .btn-primary, .hero-cta-row .btn-secondary,
+      .pdf-actions-row .btn-primary, .pdf-actions-row .btn-secondary { width: 100%; }
     }
 
     /* Feature Grid */
@@ -242,7 +277,7 @@
           <span class="cap-chip">✓ فحص التحاليل والأدوية</span>
           <span class="cap-chip">✓ كتيّب PDF باسمك وشعارك</span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div class="hero-cta-row" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
           <a href="#reserveFormBox" class="btn-primary">احجز كود خصم 50% الآن</a>
           <a href="#samplePdfSec" class="btn-secondary">تصفّح نموذج PDF (7 أيام)</a>
         </div>
@@ -339,9 +374,20 @@
         <h2>تصفّح نموذج كتيّب PDF لمريض (7 أيام) صادر من Calora</h2>
         <p>هذا ملف PDF حقيقي مُصدَّر مباشرة من داخل المنصة لحالة علاجية متكاملة (السكري من النوع الثاني + ارتفاع ضغط الدم + اضطراب دهون الدم — 1742 سعرة / 7 أيام) بلوجو وعلامة Calora المائية في الخلفية. عند اشتراكك يُستبدل باسم وشعار عيادتك تلقائياً.</p>
       </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:18px; align-items:center;">
-        <div style="background:rgba(7,13,24,0.8); border:1px solid rgba(45,212,191,0.3); border-radius:18px; padding:12px;">
-          <iframe src="./Calora_Sample_7Day_Plan.pdf#view=FitH" title="نموذج كتيّب Calora لـ 7 أيام" style="width:100%; height:440px; border:none; border-radius:12px; background:#fff;"></iframe>
+      <div class="pdf-grid">
+        <div class="pdf-viewer-card">
+          <div class="pdf-nav-bar">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="btn-outline" id="pdfPrevBtn" onclick="changePdfPage(-1)">السابق</button>
+              <button type="button" class="btn-outline" id="pdfNextBtn" onclick="changePdfPage(1)">التالي</button>
+            </div>
+            <span id="pdfPageInfo" style="font-size:12.5px; font-weight:800; color:#5eead4;">جاري تحميل الكتيّب...</span>
+          </div>
+          <div id="pdfCanvasWrap" class="pdf-canvas-wrap">
+            <div id="pdfLoadingMsg" style="color:#0f172a; font-size:13px; font-weight:700; padding:24px; text-align:center;">جاري تحميل صفحات نموذج الـ PDF...</div>
+            <canvas id="pdfCanvas" style="display:none;"></canvas>
+            <iframe id="pdfFallbackFrame" src="" title="نموذج كتيّب Calora لـ 7 أيام" style="display:none; width:100%; height:440px; border:none;"></iframe>
+          </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
           <div style="background:var(--surface-light); border:1px solid rgba(255,255,255,0.12); border-radius:16px; padding:16px;">
@@ -354,7 +400,7 @@
               <li>نموذج متكامل يمكنك فتحه وتحميله الآن للمعاينة</li>
             </ul>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <div class="pdf-actions-row" style="display:flex; flex-wrap:wrap; gap:10px;">
             <a href="./Calora_Sample_7Day_Plan.pdf" target="_blank" class="btn-primary" style="flex:1;">فتح الكتيّب الكامل (7 أيام PDF)</a>
             <a href="./Calora_Sample_7Day_Plan.pdf" download="Calora_Sample_7Day_Plan.pdf" class="btn-secondary" style="flex:1;">تحميل ملف الـ PDF</a>
           </div>
@@ -750,6 +796,73 @@
 
     startLaunchCountdown();
     loadCount();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    let _pdfDoc = null;
+    let _pdfPageNum = 1;
+    let _pdfRendering = false;
+    let _pdfResizeTimer = null;
+
+    async function renderPdfPage(num) {
+      if (!_pdfDoc || _pdfRendering) return;
+      _pdfRendering = true;
+      try {
+        const page = await _pdfDoc.getPage(num);
+        const wrap = document.getElementById("pdfCanvasWrap");
+        const canvas = document.getElementById("pdfCanvas");
+        const ctx = canvas.getContext("2d");
+        const containerW = Math.max(260, (wrap ? wrap.clientWidth : 340));
+        const unscaled = page.getViewport({ scale: 1 });
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const scale = (containerW / unscaled.width) * dpr;
+        const viewport = page.getViewport({ scale });
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        canvas.style.display = "block";
+        const loading = document.getElementById("pdfLoadingMsg");
+        if (loading) loading.style.display = "none";
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        document.getElementById("pdfPageInfo").textContent = "صفحة " + num + " من " + _pdfDoc.numPages;
+        document.getElementById("pdfPrevBtn").disabled = num <= 1;
+        document.getElementById("pdfNextBtn").disabled = num >= _pdfDoc.numPages;
+      } finally {
+        _pdfRendering = false;
+      }
+    }
+
+    function changePdfPage(delta) {
+      if (!_pdfDoc) return;
+      const next = _pdfPageNum + delta;
+      if (next < 1 || next > _pdfDoc.numPages) return;
+      _pdfPageNum = next;
+      renderPdfPage(_pdfPageNum);
+    }
+
+    async function initResponsivePdfViewer() {
+      const loading = document.getElementById("pdfLoadingMsg");
+      const fallback = document.getElementById("pdfFallbackFrame");
+      if (!window.pdfjsLib) {
+        if (loading) loading.style.display = "none";
+        if (fallback) { fallback.src = "./Calora_Sample_7Day_Plan.pdf#view=FitH"; fallback.style.display = "block"; }
+        document.getElementById("pdfPageInfo").textContent = "معاينة PDF";
+        return;
+      }
+      try {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        _pdfDoc = await pdfjsLib.getDocument("./Calora_Sample_7Day_Plan.pdf").promise;
+        await renderPdfPage(1);
+        window.addEventListener("resize", () => {
+          clearTimeout(_pdfResizeTimer);
+          _pdfResizeTimer = setTimeout(() => renderPdfPage(_pdfPageNum), 180);
+        });
+      } catch (_) {
+        if (loading) loading.style.display = "none";
+        if (fallback) { fallback.src = "./Calora_Sample_7Day_Plan.pdf#view=FitH"; fallback.style.display = "block"; }
+        document.getElementById("pdfPageInfo").textContent = "معاينة PDF";
+      }
+    }
+    initResponsivePdfViewer();
   </script>
 </body>
 </html>
