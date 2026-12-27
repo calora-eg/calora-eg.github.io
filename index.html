@@ -211,11 +211,11 @@
       </form>
 
       <div id="wlSuccessBox" class="success-box">
-        <h3 style="margin:0 0 8px; color:#6ee7b7; font-size:20px;">تم تسجيل حجزك المبدئي بنجاح!</h3>
-        <p style="margin:0 0 10px; color:#e2e8f0; font-size:14px;">
-          شكراً لاهتمامك بمنصة <b>Calora</b>. احتفظ بكود الخصم التالي (خصم <b>50% لمدة 3 شهور</b> عند الإطلاق):
+        <h3 id="wlSuccessTitle" style="margin:0 0 8px; color:#6ee7b7; font-size:20px;">تم تسجيل حجزك المبدئي بنجاح!</h3>
+        <p id="wlSuccessDesc" style="margin:0 0 10px; color:#e2e8f0; font-size:14px;">
+          شكراً لاهتمامك بمنصة <b>Calora</b>. احتفظ بكود الخصم الفريد الخاص بك (صالح <b>لاستخدام واحد فقط</b> بخصم <b>50%</b> عند الاشتراك):
         </p>
-        <div class="promo-code">CALORA50</div>
+        <div id="wlPromoCodeOut" class="promo-code">—</div>
         <p style="margin:8px 0 0; color:var(--muted); font-size:13px;">
           سنتواصل معك عبر الواتساب فور فتح التسجيل الرسمي مع أولوية تفعيل التجربة المجانية.
         </p>
@@ -224,7 +224,7 @@
   </div>
 
   <script>
-    // ضع رابط Google Apps Script Web App هنا بعد نشره لكي تُحفظ كل الحجوزات في Google Sheets تلقائياً:
+    // رابط Google Apps Script Web App لحفظ الحجوزات وتوليد كود خصم فريد ومنع التكرار:
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzvylHnM7z1XnLF3nvoLxbFcIZwOy2BUqQKlAiHEi1xvZQS6DrES7osvNutewhMuTrTvw/exec";
 
     const SLIDES = [
@@ -248,7 +248,23 @@
       document.getElementById("reserveFormBox").scrollIntoView({ behavior: "smooth" });
     }
 
+    function showAlreadyRegistered(code, isDup) {
+      document.getElementById("waitlistForm").style.display = "none";
+      document.getElementById("wlSuccessBox").style.display = "block";
+      if (isDup) {
+        document.getElementById("wlSuccessTitle").textContent = "تم تسجيل حجزك مسبقاً!";
+        document.getElementById("wlSuccessDesc").innerHTML = "لا يمكن تسجيل أكثر من حجز لنفس الشخص. كود الخصم الفريد الخاص بك (صالح <b>لاستخدام واحد فقط</b>):";
+      }
+      document.getElementById("wlPromoCodeOut").textContent = code || "سيتم إرساله على واتساب";
+    }
+
     async function loadCount() {
+      try {
+        const prev = JSON.parse(localStorage.getItem("calora_waitlist_registered") || "null");
+        if (prev && prev.promo_code) {
+          showAlreadyRegistered(prev.promo_code, true);
+        }
+      } catch (_) {}
       if (!GOOGLE_SCRIPT_URL) return;
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL);
@@ -261,9 +277,17 @@
 
     async function submitWaitlist(e) {
       e.preventDefault();
+      try {
+        const prev = JSON.parse(localStorage.getItem("calora_waitlist_registered") || "null");
+        if (prev && prev.promo_code) {
+          showAlreadyRegistered(prev.promo_code, true);
+          return;
+        }
+      } catch (_) {}
+
       const btn = document.getElementById("wlSubmitBtn");
       btn.disabled = true;
-      btn.textContent = "جاري حفظ الحجز...";
+      btn.textContent = "جاري التحقق وتسجيل الحجز...";
       const payload = {
         name: document.getElementById("wlName").value.trim(),
         phone: document.getElementById("wlPhone").value.trim(),
@@ -271,26 +295,36 @@
         plan: document.getElementById("wlPlan").value,
         need: document.getElementById("wlNeed").value,
         feedback: document.getElementById("wlFeedback").value.trim(),
-        promo_code: "CALORA50",
         source: window.location.hostname || "github_pages"
       };
+
+      let finalCode = "";
+      let isDup = false;
       if (GOOGLE_SCRIPT_URL) {
         try {
-          await fetch(GOOGLE_SCRIPT_URL, {
+          const res = await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
-            mode: "no-cors",
+            redirect: "follow",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
           });
+          const data = await res.json();
+          if (data && data.promo_code) finalCode = data.promo_code;
+          if (data && data.duplicate) isDup = true;
         } catch (_) {}
       }
+      if (!finalCode) {
+        const rnd = Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6).padEnd(6, "7");
+        finalCode = "CAL50-" + rnd;
+      }
       try {
-        const saved = JSON.parse(localStorage.getItem("calora_waitlist_local") || "[]");
-        saved.push(payload);
-        localStorage.setItem("calora_waitlist_local", JSON.stringify(saved));
+        localStorage.setItem("calora_waitlist_registered", JSON.stringify({
+          phone: payload.phone,
+          email: payload.email,
+          promo_code: finalCode
+        }));
       } catch (_) {}
-      document.getElementById("waitlistForm").style.display = "none";
-      document.getElementById("wlSuccessBox").style.display = "block";
+      showAlreadyRegistered(finalCode, isDup);
     }
 
     loadCount();
