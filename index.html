@@ -446,7 +446,7 @@
         </div>
 
         <div style="margin-top:14px;">
-          <label>ما أكثر ميزة تحتاجها في عيادتك حالياً؟ (اختر واحدة)</label>
+          <label>ما أكثر المزايا التي تحتاجها في عيادتك حالياً؟ (يمكنك اختيار أكثر من واحدة)</label>
           <input type="hidden" id="wlNeed" value="توفير وقت كتابة الأنظمة وحساب السعرات" />
           <div class="poll-chips">
             <button type="button" class="poll-chip selected" onclick="selectPollNeed(this, 'توفير وقت كتابة الأنظمة وحساب السعرات')">توفير وقت كتابة الأنظمة وحساب السعرات</button>
@@ -636,9 +636,9 @@
     }
 
     function selectPollNeed(btn, val) {
-      document.getElementById("wlNeed").value = val;
-      document.querySelectorAll(".poll-chip").forEach(b => b.classList.remove("selected"));
-      btn.classList.add("selected");
+      btn.classList.toggle("selected");
+      const vals = Array.from(document.querySelectorAll(".poll-chip.selected")).map(b => b.textContent.trim());
+      document.getElementById("wlNeed").value = vals.length ? vals.join(" | ") : "غير محدد";
     }
 
     function pickPlan(val) {
