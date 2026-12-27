@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calora — احجز مكانك بخصم 50% قبل الإطلاق الرسمي</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07111e;
+      --card: rgba(15, 23, 42, 0.78);
+      --border: rgba(45, 212, 191, 0.24);
+      --teal: #14b8a6;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #fef08a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 85% 10%, rgba(20, 184, 166, 0.16), transparent 40%),
+                  radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.14), transparent 42%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 56px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 18px; border-radius: 16px; background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px;
+    }
+    .topbar img { height: 46px; width: auto; display: block; }
+    .pill {
+      display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 26px 22px; margin-bottom: 24px; box-shadow: 0 20px 48px -20px rgba(0,0,0,0.65);
+    }
+    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; align-items: center; }
+    h1 { margin: 10px 0 12px; font-size: clamp(23px, 3.2vw, 33px); font-weight: 900; line-height: 1.4; }
+    .grad { background: linear-gradient(135deg, #fff 15%, #5eead4 65%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; font-family: inherit;
+      font-weight: 800; font-size: 15px; border: none; border-radius: 12px; padding: 13px 22px; cursor: pointer;
+      text-decoration: none; transition: transform .15s, opacity .15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: .95; }
+    .btn-outline {
+      background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22);
+      font-family: inherit; font-weight: 700; font-size: 13px; border-radius: 10px; padding: 8px 14px; cursor: pointer;
+    }
+    .btn-outline.active { background: rgba(20,184,166,0.22); border-color: #2dd4bf; color: #fff; }
+    .preview-box img { width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); display: block; max-height: 400px; object-fit: cover; object-position: top; }
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+    .plan-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan-card.popular { border-color: rgba(45, 212, 191, 0.7); background: linear-gradient(180deg, rgba(20,184,166,0.16), rgba(15,23,42,0.75)); }
+    .old-price { text-decoration: line-through; color: #94a3b8; font-size: 14px; margin-left: 8px; }
+    .new-price { font-size: 28px; font-weight: 900; color: var(--gold); }
+    label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(2, 6, 23, 0.65); color: #fff; font-family: inherit; font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #2dd4bf; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+    .success-box {
+      display: none; background: rgba(16, 185, 129, 0.14); border: 1.5px solid rgba(52, 211, 153, 0.6);
+      border-radius: 16px; padding: 22px; text-align: center;
+    }
+    .promo-code {
+      display: inline-block; margin: 10px 0; padding: 8px 22px; border-radius: 10px;
+      background: #0f172a; border: 1px dashed #2dd4bf; color: #5eead4; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <img src="./calora_logo.png" alt="Calora" />
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span class="pill">عرض الإطلاق الأول: خصم 50% لمدة 3 شهور</span>
+        <a href="#reserveFormBox" class="btn-primary" style="padding:9px 16px; font-size:13px;">احجز مكانك الآن</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="panel hero-grid">
+      <div>
+        <span class="pill">مخصص لأطباء وأخصائيي التغذية ومراكز التغذية</span>
+        <h1 class="grad">الجيل الجديد لإدارة التغذية العلاجية والأنظمة الذكية</h1>
+        <p style="color:var(--muted); font-size:14.5px; margin:0 0 16px;">
+          احجز مكانك قبل الإطلاق الرسمي واحصل على <b>خصم 50% لمدة 3 شهور</b> + <b>تجربة مجانية لـ 3 مرضى</b>:
+          استمارة تقييم أونلاين للمريض، حاسبة بـ 19+ معادلة طبية، فحص تعارضات التحاليل والأدوية، و661+ صنف مصري مع كتيّب PDF باسمك وشعارك.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <a href="#reserveFormBox" class="btn-primary">احجز خصم الـ 50% الآن</a>
+          <span id="liveWaitlistCounter" style="font-size:13px; color:#5eead4; font-weight:700;"></span>
+        </div>
+      </div>
+      <div class="preview-box">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <button type="button" class="btn-outline active" onclick="showSlide(0, this)">لوحة التحكم</button>
+          <button type="button" class="btn-outline" onclick="showSlide(1, this)">حاسبة 19+ معادلة</button>
+          <button type="button" class="btn-outline" onclick="showSlide(2, this)">الأمان الطبي</button>
+          <button type="button" class="btn-outline" onclick="showSlide(3, this)">الأنظمة والـ PDF</button>
+        </div>
+        <img id="slideImg" src="./previews/dashboard.png" alt="معاينة منصة Calora" />
+        <div id="slideCap" style="font-size:12.5px; color:var(--muted); margin-top:8px; text-align:center;">
+          لوحة التحكم اليومية: متابعة المرضى، التنبيهات الطبية، ومواعيد المتابعة.
+        </div>
+      </div>
+    </section>
+
+    <!-- EARLY BIRD PRICING -->
+    <section class="panel">
+      <div style="text-align:center; margin-bottom:18px;">
+        <h2 style="margin:0 0 6px; font-size:21px; font-weight:900;">أسعار الحجز المبدئي (خصم 50% للمسجلين قبل الإطلاق)</h2>
+        <div style="font-size:13px; color:var(--muted);">الحجز المبدئي مجاني بالكامل بدون أي دفع الآن — لتأكيد أولويتك وحفظ كود الخصم عند الإطلاق</div>
+      </div>
+      <div class="plans-grid">
+        <div class="plan-card popular">
+          <div>
+            <span class="pill" style="margin-bottom:8px;">الأكثر طلباً</span>
+            <h3 style="margin:0 0 6px; font-size:16.5px;">باقة أخصائي / دكتور تغذية</h3>
+            <div><span class="old-price">399 ج.م</span><span class="new-price">199</span> <span style="font-size:12.5px; color:var(--muted);">ج.م / شهرياً</span></div>
+            <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">حساب مستقل كامل: مرضى غير محدودين، الحاسبة الطبية، فاحص التحاليل، وكتيّب PDF باسمك ولوجوك.</p>
+          </div>
+          <button type="button" class="btn-primary" style="margin-top:14px; width:100%; font-size:13.5px;" onclick="pickPlan('باقة أخصائي (199 بدلاً من 399)')">احجز هذه الباقة</button>
+        </div>
+        <div class="plan-card">
+          <div>
+            <span class="pill" style="margin-bottom:8px;">حتى 5 أخصائيين</span>
+            <h3 style="margin:0 0 6px; font-size:16.5px;">باقة الشركات والمراكز</h3>
+            <div><span class="old-price">1299 ج.م</span><span class="new-price">649</span> <span style="font-size:12.5px; color:var(--muted);">ج.م / شهرياً</span></div>
+            <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">حساب إدارة للشركة + حتى 5 حسابات أخصائيين مع متابعة أداء ومتابعات الفريق وهوية موحدة.</p>
+          </div>
+          <button type="button" class="btn-primary" style="margin-top:14px; width:100%; font-size:13.5px;" onclick="pickPlan('باقة الشركات 5 حسابات (649 بدلاً من 1299)')">احجز هذه الباقة</button>
+        </div>
+        <div class="plan-card">
+          <div>
+            <span class="pill" style="margin-bottom:8px;">حتى 10 أخصائيين</span>
+            <h3 style="margin:0 0 6px; font-size:16.5px;">باقة المراكز الكبرى</h3>
+            <div><span class="old-price">1999 ج.م</span><span class="new-price">999</span> <span style="font-size:12.5px; color:var(--muted);">ج.م / شهرياً</span></div>
+            <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">حساب إدارة مركزي + حتى 10 حسابات أخصائيين وإدارة كاملة للحالات والفروع.</p>
+          </div>
+          <button type="button" class="btn-primary" style="margin-top:14px; width:100%; font-size:13.5px;" onclick="pickPlan('باقة المراكز 10 حسابات (999 بدلاً من 1999)')">احجز هذه الباقة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAITLIST & POLL FORM -->
+    <section id="reserveFormBox" class="panel">
+      <div style="text-align:center; margin-bottom:18px;">
+        <h2 style="margin:0 0 6px; font-size:21px; font-weight:900;">سجّل حجزك المبدئي وشاركنا رأيك</h2>
+        <div style="font-size:13px; color:var(--muted);">يستغرق 30 ثانية فقط — سنرسل لك كود الخصم 50% ورابط التجربة المجانية فور الإطلاق</div>
+      </div>
+
+      <form id="waitlistForm" onsubmit="submitWaitlist(event)">
+        <div class="form-grid">
+          <div>
+            <label>الاسم الكامل (د. / أ.) *</label>
+            <input id="wlName" required placeholder="مثال: د. سارة أحمد" />
+          </div>
+          <div>
+            <label>رقم الواتساب (لإرسال كود الخصم) *</label>
+            <input id="wlPhone" type="tel" required placeholder="مثال: 01012345678" />
+          </div>
+          <div>
+            <label>البريد الإلكتروني (اختياري)</label>
+            <input id="wlEmail" type="email" placeholder="name@example.com" />
+          </div>
+          <div>
+            <label>الباقة التي تهمك</label>
+            <select id="wlPlan">
+              <option value="باقة أخصائي (199 بدلاً من 399)">باقة أخصائي فردي (199 بدلاً من 399 ج.م)</option>
+              <option value="باقة الشركات 5 حسابات (649 بدلاً من 1299)">باقة الشركات 5 حسابات (649 بدلاً من 1299 ج.م)</option>
+              <option value="باقة المراكز 10 حسابات (999 بدلاً من 1999)">باقة المراكز 10 حسابات (999 بدلاً من 1999 ج.م)</option>
+              <option value="التجربة المجانية أولاً (3 مرضى)">أرغب في التجربة المجانية (3 مرضى) أولاً</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>استطلاع سريع: ما أكثر ميزة تحتاجها في عملك حالياً؟</label>
+            <select id="wlNeed">
+              <option value="توفير وقت كتابة الأنظمة وحساب السعرات">توفير وقت كتابة الأنظمة وحساب السعرات</option>
+              <option value="تصدير كتيب PDF احترافي باسمي ولوجو عيادتي">تصدير كتيّب PDF احترافي باسمي ولوجو عيادتي</option>
+              <option value="فحص التحاليل الطبية وتعارضات الأدوية تلقائياً">فحص التحاليل الطبية وتعارضات الأدوية تلقائياً</option>
+              <option value="استمارة تقييم ومتابعة أونلاين للمرضى">استمارة تقييم ومتابعة أونلاين للمرضى</option>
+              <option value="إدارة فريق أخصائيين في مركز تغذية">إدارة فريق أخصائيين في مركز تغذية</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>رأيك في الفكرة أو أي ميزة تود إضافتها؟ (اختياري)</label>
+            <textarea id="wlFeedback" rows="3" placeholder="اكتب رأيك أو أي ملاحظة تساعدنا نجهز المنصة على احتياجك..."></textarea>
+          </div>
+        </div>
+        <button id="wlSubmitBtn" type="submit" class="btn-primary" style="width:100%; margin-top:16px; font-size:16px;">
+          تأكيد الحجز المبدئي والحصول على خصم 50%
+        </button>
+      </form>
+
+      <div id="wlSuccessBox" class="success-box">
+        <h3 style="margin:0 0 8px; color:#6ee7b7; font-size:20px;">تم تسجيل حجزك المبدئي بنجاح!</h3>
+        <p style="margin:0 0 10px; color:#e2e8f0; font-size:14px;">
+          شكراً لاهتمامك بمنصة <b>Calora</b>. احتفظ بكود الخصم التالي (خصم <b>50% لمدة 3 شهور</b> عند الإطلاق):
+        </p>
+        <div class="promo-code">CALORA50</div>
+        <p style="margin:8px 0 0; color:var(--muted); font-size:13px;">
+          سنتواصل معك عبر الواتساب فور فتح التسجيل الرسمي مع أولوية تفعيل التجربة المجانية.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ضع رابط Google Apps Script Web App هنا بعد نشره لكي تُحفظ كل الحجوزات في Google Sheets تلقائياً:
+    const GOOGLE_SCRIPT_URL = "";
+
+    const SLIDES = [
+      { img: "./previews/dashboard.png", cap: "لوحة التحكم اليومية: متابعة المرضى، التنبيهات الطبية، ومواعيد المتابعة." },
+      { img: "./previews/calculator.png", cap: "حاسبة الاحتياجات: 19+ معادلة طبية للبالغين والأطفال والحوامل والمرضعات." },
+      { img: "./previews/clinical_safety.png", cap: "الأمان الطبي: فحص التحاليل الحرجة وتداخلات الأدوية والأطعمة تلقائياً." },
+      { img: "./previews/plans.png", cap: "محرر الخطط وكتيّب PDF: 661+ صنف مصري مع دمج الأصناف وتصدير PDF باسمك." }
+    ];
+
+    function showSlide(i, btn) {
+      const s = SLIDES[i];
+      document.getElementById("slideImg").src = s.img;
+      document.getElementById("slideCap").textContent = s.cap;
+      document.querySelectorAll(".preview-box .btn-outline").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function pickPlan(val) {
+      const sel = document.getElementById("wlPlan");
+      if (sel) sel.value = val;
+      document.getElementById("reserveFormBox").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function loadCount() {
+      if (!GOOGLE_SCRIPT_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        const data = await res.json();
+        if (data && data.ok && data.total_reservations > 0) {
+          document.getElementById("liveWaitlistCounter").textContent = "عدد المسجلين حتى الآن: " + data.total_reservations + " أخصائي";
+        }
+      } catch (_) {}
+    }
+
+    async function submitWaitlist(e) {
+      e.preventDefault();
+      const btn = document.getElementById("wlSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري حفظ الحجز...";
+      const payload = {
+        name: document.getElementById("wlName").value.trim(),
+        phone: document.getElementById("wlPhone").value.trim(),
+        email: document.getElementById("wlEmail").value.trim(),
+        plan: document.getElementById("wlPlan").value,
+        need: document.getElementById("wlNeed").value,
+        feedback: document.getElementById("wlFeedback").value.trim(),
+        promo_code: "CALORA50",
+        source: window.location.hostname || "github_pages"
+      };
+      if (GOOGLE_SCRIPT_URL) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {}
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem("calora_waitlist_local") || "[]");
+        saved.push(payload);
+        localStorage.setItem("calora_waitlist_local", JSON.stringify(saved));
+      } catch (_) {}
+      document.getElementById("waitlistForm").style.display = "none";
+      document.getElementById("wlSuccessBox").style.display = "block";
+    }
+
+    loadCount();
+  </script>
+</body>
+</html>
