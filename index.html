@@ -10,9 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07111e;
-      --card: rgba(15, 23, 42, 0.78);
-      --border: rgba(45, 212, 191, 0.24);
+      --bg: #050d18;
+      --surface: rgba(13, 23, 39, 0.82);
+      --surface-light: rgba(255, 255, 255, 0.04);
+      --border: rgba(45, 212, 191, 0.22);
       --teal: #14b8a6;
       --cyan: #38bdf8;
       --text: #f8fafc;
@@ -20,68 +21,163 @@
       --gold: #fef08a;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 85% 10%, rgba(20, 184, 166, 0.16), transparent 40%),
-                  radial-gradient(circle at 12% 85%, rgba(56, 189, 248, 0.14), transparent 42%),
-                  var(--bg);
+      background:
+        radial-gradient(circle at 85% 6%, rgba(20, 184, 166, 0.18), transparent 36%),
+        radial-gradient(circle at 10% 35%, rgba(56, 189, 248, 0.13), transparent 38%),
+        radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.12), transparent 40%),
+        var(--bg);
       color: var(--text);
       line-height: 1.7;
     }
-    .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 56px; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 18px 16px 64px; }
+
+    /* Sticky Topbar */
     .topbar {
+      position: sticky; top: 12px; z-index: 50;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 12px 18px; border-radius: 16px; background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px;
+      padding: 10px 18px; border-radius: 18px;
+      background: rgba(7, 15, 28, 0.88); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.12); margin-bottom: 24px;
+      box-shadow: 0 12px 34px -10px rgba(0,0,0,0.65);
     }
-    .topbar img { height: 46px; width: auto; display: block; }
+    .topbar img { height: 48px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: 13.5px; font-weight: 700; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; transition: color .15s; }
+    .nav-links a:hover { color: #5eead4; }
+
     .pill {
-      display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
       background: rgba(20, 184, 166, 0.16); color: #5eead4; border: 1px solid rgba(45, 212, 191, 0.35);
     }
     .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-      padding: 26px 22px; margin-bottom: 24px; box-shadow: 0 20px 48px -20px rgba(0,0,0,0.65);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 28px 24px; margin-bottom: 26px; box-shadow: 0 22px 54px -22px rgba(0,0,0,0.75);
     }
-    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; align-items: center; }
-    h1 { margin: 10px 0 12px; font-size: clamp(23px, 3.2vw, 33px); font-weight: 900; line-height: 1.4; }
-    .grad { background: linear-gradient(135deg, #fff 15%, #5eead4 65%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 22px; }
+    .section-head h2 { margin: 8px 0 6px; font-size: clamp(20px, 2.5vw, 26px); font-weight: 900; }
+    .section-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; align-items: center; }
+    h1 { margin: 12px 0 12px; font-size: clamp(24px, 3.2vw, 35px); font-weight: 900; line-height: 1.38; }
+    .grad { background: linear-gradient(135deg, #fff 15%, #5eead4 62%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .cap-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+    .cap-chip {
+      font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0;
+    }
+
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       background: linear-gradient(135deg, #10b981, #0ea5e9); color: #fff; font-family: inherit;
-      font-weight: 800; font-size: 15px; border: none; border-radius: 12px; padding: 13px 22px; cursor: pointer;
-      text-decoration: none; transition: transform .15s, opacity .15s;
+      font-weight: 800; font-size: 14.5px; border: none; border-radius: 12px; padding: 12px 22px; cursor: pointer;
+      text-decoration: none; transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 10px 24px -8px rgba(16, 185, 129, 0.45);
     }
-    .btn-primary:hover { transform: translateY(-1px); opacity: .95; }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(255,255,255,0.07); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      font-family: inherit; font-weight: 700; font-size: 14px; border-radius: 12px; padding: 11px 18px;
+      cursor: pointer; text-decoration: none;
+    }
     .btn-outline {
-      background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22);
-      font-family: inherit; font-weight: 700; font-size: 13px; border-radius: 10px; padding: 8px 14px; cursor: pointer;
+      background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.18);
+      font-family: inherit; font-weight: 700; font-size: 12.5px; border-radius: 10px; padding: 7px 12px; cursor: pointer;
     }
     .btn-outline.active { background: rgba(20,184,166,0.22); border-color: #2dd4bf; color: #fff; }
-    .preview-box img { width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); display: block; max-height: 400px; object-fit: cover; object-position: top; }
-    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+
+    /* Interactive Preview */
+    .preview-shell {
+      background: rgba(7, 13, 24, 0.78); border: 1px solid rgba(45,212,191,0.26);
+      border-radius: 20px; padding: 14px; box-shadow: 0 18px 42px rgba(0,0,0,0.45);
+    }
+    .preview-shell img {
+      width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
+      display: block; height: 340px; object-fit: cover; object-position: top center; cursor: zoom-in;
+    }
+
+    /* Feature Grid */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+    .feat-card {
+      background: var(--surface-light); border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 18px; padding: 18px; transition: border-color .2s, transform .2s;
+    }
+    .feat-card:hover { border-color: rgba(45, 212, 191, 0.45); transform: translateY(-2px); }
+    .feat-icon {
+      width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(20, 184, 166, 0.16); border: 1px solid rgba(45, 212, 191, 0.35); color: #5eead4; margin-bottom: 10px;
+    }
+    .feat-card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: #fff; }
+    .feat-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* Visual Gallery */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+    .gallery-card {
+      background: rgba(7, 13, 24, 0.7); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; overflow: hidden; cursor: zoom-in; transition: transform .2s, border-color .2s;
+    }
+    .gallery-card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.55); }
+    .gallery-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .gallery-card .g-cap { padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: #e2e8f0; text-align: center; }
+
+    /* Pricing */
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px; align-items: stretch; }
     .plan-card {
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      border-radius: 18px; padding: 20px 18px; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .plan-card.popular { border-color: rgba(45, 212, 191, 0.7); background: linear-gradient(180deg, rgba(20,184,166,0.16), rgba(15,23,42,0.75)); }
+    .plan-card.popular {
+      border: 1.5px solid rgba(45, 212, 191, 0.72);
+      background: linear-gradient(180deg, rgba(20,184,166,0.18), rgba(15,23,42,0.82));
+      box-shadow: 0 14px 36px -12px rgba(20, 184, 166, 0.35);
+    }
     .old-price { text-decoration: line-through; color: #94a3b8; font-size: 14px; margin-left: 8px; }
-    .new-price { font-size: 28px; font-weight: 900; color: var(--gold); }
-    label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px; }
+    .new-price { font-size: 30px; font-weight: 900; color: var(--gold); }
+    .plan-list { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; gap: 6px; font-size: 12.5px; color: #e2e8f0; }
+    .plan-list li::before { content: "✓ "; color: #2dd4bf; font-weight: 900; }
+
+    /* Form & Poll */
+    label { display: block; font-size: 13px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
     input, select, textarea {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(2, 6, 23, 0.65); color: #fff; font-family: inherit; font-size: 14px;
+      width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(2, 6, 23, 0.72); color: #fff; font-family: inherit; font-size: 14px;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: #2dd4bf; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+    .poll-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; margin-top: 6px; }
+    .poll-chip {
+      text-align: right; padding: 10px 12px; border-radius: 11px; cursor: pointer; font-family: inherit;
+      font-size: 12.5px; font-weight: 700; color: #e2e8f0;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.16); transition: all .15s;
+    }
+    .poll-chip.selected { background: rgba(20,184,166,0.22); border-color: #2dd4bf; color: #fff; }
+
     .success-box {
       display: none; background: rgba(16, 185, 129, 0.14); border: 1.5px solid rgba(52, 211, 153, 0.6);
-      border-radius: 16px; padding: 22px; text-align: center;
+      border-radius: 18px; padding: 26px; text-align: center;
     }
     .promo-code {
-      display: inline-block; margin: 10px 0; padding: 8px 22px; border-radius: 10px;
-      background: #0f172a; border: 1px dashed #2dd4bf; color: #5eead4; font-size: 22px; font-weight: 900; letter-spacing: 2px;
+      display: inline-block; margin: 12px 0; padding: 10px 26px; border-radius: 12px;
+      background: #0b1424; border: 1.5px dashed #2dd4bf; color: #5eead4; font-size: 24px; font-weight: 900; letter-spacing: 2px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 200; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2); }
+    .lightbox-close {
+      position: fixed; top: 18px; left: 18px; background: #0f172a; color: #fff;
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 10px; width: 38px; height: 38px;
+      font-size: 18px; font-weight: 900; cursor: pointer;
     }
   </style>
 </head>
@@ -89,82 +185,190 @@
   <div class="container">
     <header class="topbar">
       <img src="./calora_logo.png" alt="Calora" />
+      <nav class="nav-links">
+        <a href="#featuresSec">المزايا</a>
+        <a href="#gallerySec">صور من المنصة</a>
+        <a href="#pricingSec">أسعار الإطلاق</a>
+        <a href="#reserveFormBox">الحجز واستطلاع الرأي</a>
+      </nav>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span class="pill">عرض الإطلاق الأول: خصم 50% لمدة 3 شهور</span>
-        <a href="#reserveFormBox" class="btn-primary" style="padding:9px 16px; font-size:13px;">احجز مكانك الآن</a>
+        <span class="pill">خصم 50% قبل الإطلاق</span>
+        <a href="#reserveFormBox" class="btn-primary" style="padding:8px 16px; font-size:13px;">احجز الآن</a>
       </div>
     </header>
 
     <!-- HERO -->
     <section class="panel hero-grid">
       <div>
-        <span class="pill">مخصص لأطباء وأخصائيي التغذية ومراكز التغذية</span>
+        <span class="pill">منصة التغذية العلاجية لأطباء ومراكز التغذية</span>
         <h1 class="grad">الجيل الجديد لإدارة التغذية العلاجية والأنظمة الذكية</h1>
-        <p style="color:var(--muted); font-size:14.5px; margin:0 0 16px;">
-          احجز مكانك قبل الإطلاق الرسمي واحصل على <b>خصم 50% لمدة 3 شهور</b> + <b>تجربة مجانية لـ 3 مرضى</b>:
-          استمارة تقييم أونلاين للمريض، حاسبة بـ 19+ معادلة طبية، فحص تعارضات التحاليل والأدوية، و661+ صنف مصري مع كتيّب PDF باسمك وشعارك.
+        <p style="color:var(--muted); font-size:14.5px; margin:0 0 14px;">
+          وداعاً لجداول Excel وفوضى رسائل الواتساب. احجز مكانك في الإطلاق الأول واحصل على <b>كود خصم 50% فريد لمدة 3 شهور</b> + <b>تجربة مجانية لـ 3 مرضى</b>.
         </p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <a href="#reserveFormBox" class="btn-primary">احجز خصم الـ 50% الآن</a>
-          <span id="liveWaitlistCounter" style="font-size:13px; color:#5eead4; font-weight:700;"></span>
+        <div class="cap-chips">
+          <span class="cap-chip">✓ 19+ معادلة طبية</span>
+          <span class="cap-chip">✓ 661+ صنف مصري وأورجانيك</span>
+          <span class="cap-chip">✓ فحص التحاليل والأدوية</span>
+          <span class="cap-chip">✓ كتيّب PDF باسمك وشعارك</span>
         </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <a href="#reserveFormBox" class="btn-primary">احجز كود خصم 50% الآن</a>
+          <a href="#gallerySec" class="btn-secondary">شاهد المنصة بالصور</a>
+        </div>
+        <div id="liveWaitlistCounter" style="margin-top:10px; font-size:13px; color:#5eead4; font-weight:800;"></div>
       </div>
-      <div class="preview-box">
+
+      <div class="preview-shell">
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
           <button type="button" class="btn-outline active" onclick="showSlide(0, this)">لوحة التحكم</button>
           <button type="button" class="btn-outline" onclick="showSlide(1, this)">حاسبة 19+ معادلة</button>
           <button type="button" class="btn-outline" onclick="showSlide(2, this)">الأمان الطبي</button>
           <button type="button" class="btn-outline" onclick="showSlide(3, this)">الأنظمة والـ PDF</button>
+          <button type="button" class="btn-outline" onclick="showSlide(4, this)">الموسوعة 661+</button>
         </div>
-        <img id="slideImg" src="./previews/dashboard.png" alt="معاينة منصة Calora" />
-        <div id="slideCap" style="font-size:12.5px; color:var(--muted); margin-top:8px; text-align:center;">
-          لوحة التحكم اليومية: متابعة المرضى، التنبيهات الطبية، ومواعيد المتابعة.
+        <img id="slideImg" src="./previews/dashboard.png" alt="معاينة منصة Calora" onclick="openLightbox(this.src)" />
+        <div id="slideCap" style="font-size:12.5px; color:var(--muted); margin-top:10px; text-align:center; font-weight:700;">
+          لوحة التحكم اليومية: متابعة المرضى، التنبيهات الطبية، ومواعيد المتابعة الدورية.
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE FEATURES -->
+    <section id="featuresSec" class="panel">
+      <div class="section-head">
+        <span class="pill">لماذا يختار الأطباء Calora؟</span>
+        <h2>كل أدوات عيادتك الطبية في مكان واحد</h2>
+        <p>صُممت المنصة لتوفير وقت كتابة الأنظمة وحماية المريض من الأخطاء السريرية ورفع احترافية عيادتك.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          </div>
+          <h3>استمارة تقييم 15 قسماً أونلاين</h3>
+          <p>رابط خاص بعيادتك يملأه المريض من موبايله (قياسات، تحاليل، أدوية، تفضيلات) ليصل ملفه جاهزاً في حسابك.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          </div>
+          <h3>19+ معادلة طبية دقيقة</h3>
+          <p>اختيار تلقائي للمعادلة الأنسب (بالغين، أطفال WHO، حوامل بالثلث، مرضعات، سكري، كلى، كبد، وحروق).</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>فحص التحاليل وتداخلات الأدوية</h3>
+          <p>تنبيهات فورية للقيم الحرجة في التحاليل وتعارضات الأدوية مع الأطعمة، مع جداول فصل أوقات المكملات.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+          </div>
+          <h3>661+ صنف مصري وأداة دمج</h3>
+          <p>موسوعة شاملة لأكل البيت المصري والأورجانيك بالجرام والمقياس المنزلي، مع أداة دمج الأصناف وحفظ قوالب الوجبات.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+          </div>
+          <h3>كتيّب PDF باسمك وشعارك</h3>
+          <p>تصدير كتيّب A4 منسق بالوجبات والبدائل الآمنة وقائمة المشتريات بهوية عيادتك وإرساله للواتساب بضغطة زر.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>لوحة إدارة الشركات والمراكز</h3>
+          <p>حساب إدارة مركزي يضم 5 أو 10 حسابات أخصائيين لمتابعة حالاتهم ومواعيد متابعتهم كل أسبوعين من شاشة واحدة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL GALLERY -->
+    <section id="gallerySec" class="panel">
+      <div class="section-head">
+        <span class="pill">صور توضيحية من داخل النظام</span>
+        <h2>شاهد كيف تغيّر Calora شكل شغلك اليومي</h2>
+        <p>اضغط على أي صورة لتكبيرها واستعراض التفاصيل</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card" onclick="openLightbox('./showcase/pro_ad_01_before_after.png')">
+          <img src="./showcase/pro_ad_01_before_after.png" alt="قبل وبعد Calora" />
+          <div class="g-cap">توفير ساعات الحساب اليدوي</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('./showcase/pro_ad_02_danger_shield.png')">
+          <img src="./showcase/pro_ad_02_danger_shield.png" alt="الأمان الطبي والتحاليل" />
+          <div class="g-cap">كشف تعارضات التحاليل والأدوية</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('./showcase/pro_ad_03_pdf_showcase.png')">
+          <img src="./showcase/pro_ad_03_pdf_showcase.png" alt="كتيّب PDF باسمك ولوجوك" />
+          <div class="g-cap">كتيّب PDF باسم عيادتك وشعارك</div>
+        </div>
+        <div class="gallery-card" onclick="openLightbox('./showcase/pro_ad_04_clinic_autopilot.png')">
+          <img src="./showcase/pro_ad_04_clinic_autopilot.png" alt="استقبال المرضى أونلاين" />
+          <div class="g-cap">استقبال بيانات المرضى أونلاين 24 ساعة</div>
         </div>
       </div>
     </section>
 
     <!-- EARLY BIRD PRICING -->
-    <section class="panel">
-      <div style="text-align:center; margin-bottom:18px;">
-        <h2 style="margin:0 0 6px; font-size:21px; font-weight:900;">أسعار الحجز المبدئي (خصم 50% للمسجلين قبل الإطلاق)</h2>
-        <div style="font-size:13px; color:var(--muted);">الحجز المبدئي مجاني بالكامل بدون أي دفع الآن — لتأكيد أولويتك وحفظ كود الخصم عند الإطلاق</div>
+    <section id="pricingSec" class="panel">
+      <div class="section-head">
+        <span class="pill">عرض الحجز المبكر</span>
+        <h2>أسعار الإطلاق بخصم 50% لمدة 3 شهور</h2>
+        <p>الحجز المبدئي مجاني بالكامل بدون أي دفع الآن — ستحصل على كود خصم فريد صالح لاستخدام واحد عند الإطلاق.</p>
       </div>
       <div class="plans-grid">
         <div class="plan-card popular">
           <div>
-            <span class="pill" style="margin-bottom:8px;">الأكثر طلباً</span>
+            <span class="pill" style="margin-bottom:8px;">الأكثر مبيعاً للأطباء</span>
             <h3 style="margin:0 0 6px; font-size:16.5px;">باقة أخصائي / دكتور تغذية</h3>
             <div><span class="old-price">399 ج.م</span><span class="new-price">199</span> <span style="font-size:12.5px; color:var(--muted);">ج.م / شهرياً</span></div>
-            <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">حساب مستقل كامل: مرضى غير محدودين، الحاسبة الطبية، فاحص التحاليل، وكتيّب PDF باسمك ولوجوك.</p>
+            <ul class="plan-list">
+              <li>حساب مستقل + عملاء غير محدودين</li>
+              <li>حاسبة 19+ معادلة + فحص التحاليل والأدوية</li>
+              <li>كتيّب PDF باسمك وشعارك + إرسال واتساب</li>
+            </ul>
           </div>
-          <button type="button" class="btn-primary" style="margin-top:14px; width:100%; font-size:13.5px;" onclick="pickPlan('باقة أخصائي (199 بدلاً من 399)')">احجز هذه الباقة</button>
+          <button type="button" class="btn-primary" style="width:100%; font-size:13.5px;" onclick="pickPlan('باقة أخصائي (199 بدلاً من 399)')">احجز خصم 50% لهذه الباقة</button>
         </div>
         <div class="plan-card">
           <div>
-            <span class="pill" style="margin-bottom:8px;">حتى 5 أخصائيين</span>
+            <span class="pill" style="margin-bottom:8px;">فريق حتى 5 أخصائيين</span>
             <h3 style="margin:0 0 6px; font-size:16.5px;">باقة الشركات والمراكز</h3>
             <div><span class="old-price">1299 ج.م</span><span class="new-price">649</span> <span style="font-size:12.5px; color:var(--muted);">ج.م / شهرياً</span></div>
-            <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">حساب إدارة للشركة + حتى 5 حسابات أخصائيين مع متابعة أداء ومتابعات الفريق وهوية موحدة.</p>
+            <ul class="plan-list">
+              <li>حساب إدارة شركة لمتابعة الفريق</li>
+              <li>حتى 5 حسابات أخصائيين نشطة</li>
+              <li>توحيد اللوجو ومتابعة كل حالات المركز</li>
+            </ul>
           </div>
-          <button type="button" class="btn-primary" style="margin-top:14px; width:100%; font-size:13.5px;" onclick="pickPlan('باقة الشركات 5 حسابات (649 بدلاً من 1299)')">احجز هذه الباقة</button>
+          <button type="button" class="btn-primary" style="width:100%; font-size:13.5px;" onclick="pickPlan('باقة الشركات 5 حسابات (649 بدلاً من 1299)')">احجز خصم 50% لهذه الباقة</button>
         </div>
         <div class="plan-card">
           <div>
-            <span class="pill" style="margin-bottom:8px;">حتى 10 أخصائيين</span>
+            <span class="pill" style="margin-bottom:8px;">فريق حتى 10 أخصائيين</span>
             <h3 style="margin:0 0 6px; font-size:16.5px;">باقة المراكز الكبرى</h3>
             <div><span class="old-price">1999 ج.م</span><span class="new-price">999</span> <span style="font-size:12.5px; color:var(--muted);">ج.م / شهرياً</span></div>
-            <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0;">حساب إدارة مركزي + حتى 10 حسابات أخصائيين وإدارة كاملة للحالات والفروع.</p>
+            <ul class="plan-list">
+              <li>لوحة إدارة مركزية كاملة للأداء</li>
+              <li>حتى 10 حسابات أخصائيين تحت إدارة موحدة</li>
+              <li>نقل الحالات ومتابعة الالتزام الدوري</li>
+            </ul>
           </div>
-          <button type="button" class="btn-primary" style="margin-top:14px; width:100%; font-size:13.5px;" onclick="pickPlan('باقة المراكز 10 حسابات (999 بدلاً من 1999)')">احجز هذه الباقة</button>
+          <button type="button" class="btn-primary" style="width:100%; font-size:13.5px;" onclick="pickPlan('باقة المراكز 10 حسابات (999 بدلاً من 1999)')">احجز خصم 50% لهذه الباقة</button>
         </div>
       </div>
     </section>
 
     <!-- WAITLIST & POLL FORM -->
     <section id="reserveFormBox" class="panel">
-      <div style="text-align:center; margin-bottom:18px;">
-        <h2 style="margin:0 0 6px; font-size:21px; font-weight:900;">سجّل حجزك المبدئي وشاركنا رأيك</h2>
-        <div style="font-size:13px; color:var(--muted);">يستغرق 30 ثانية فقط — سنرسل لك كود الخصم 50% ورابط التجربة المجانية فور الإطلاق</div>
+      <div class="section-head">
+        <span class="pill">استطلاع الرأي والحجز المبدئي</span>
+        <h2>سجّل حجزك واحصل على كود الخصم الفريد الآن</h2>
+        <p>كل شخص يسجل يحصل على كود خصم فريد خاص به صالح لاستخدام واحد فقط (خصم 50% لمدة 3 شهور عند الإطلاق).</p>
       </div>
 
       <form id="waitlistForm" onsubmit="submitWaitlist(event)">
@@ -174,7 +378,7 @@
             <input id="wlName" required placeholder="مثال: د. سارة أحمد" />
           </div>
           <div>
-            <label>رقم الواتساب (لإرسال كود الخصم) *</label>
+            <label>رقم الواتساب (لإرسال الكود والتفعيل) *</label>
             <input id="wlPhone" type="tel" required placeholder="مثال: 01012345678" />
           </div>
           <div>
@@ -190,30 +394,34 @@
               <option value="التجربة المجانية أولاً (3 مرضى)">أرغب في التجربة المجانية (3 مرضى) أولاً</option>
             </select>
           </div>
-          <div style="grid-column: 1 / -1;">
-            <label>استطلاع سريع: ما أكثر ميزة تحتاجها في عملك حالياً؟</label>
-            <select id="wlNeed">
-              <option value="توفير وقت كتابة الأنظمة وحساب السعرات">توفير وقت كتابة الأنظمة وحساب السعرات</option>
-              <option value="تصدير كتيب PDF احترافي باسمي ولوجو عيادتي">تصدير كتيّب PDF احترافي باسمي ولوجو عيادتي</option>
-              <option value="فحص التحاليل الطبية وتعارضات الأدوية تلقائياً">فحص التحاليل الطبية وتعارضات الأدوية تلقائياً</option>
-              <option value="استمارة تقييم ومتابعة أونلاين للمرضى">استمارة تقييم ومتابعة أونلاين للمرضى</option>
-              <option value="إدارة فريق أخصائيين في مركز تغذية">إدارة فريق أخصائيين في مركز تغذية</option>
-            </select>
-          </div>
-          <div style="grid-column: 1 / -1;">
-            <label>رأيك في الفكرة أو أي ميزة تود إضافتها؟ (اختياري)</label>
-            <textarea id="wlFeedback" rows="3" placeholder="اكتب رأيك أو أي ملاحظة تساعدنا نجهز المنصة على احتياجك..."></textarea>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label>ما أكثر ميزة تحتاجها في عيادتك حالياً؟ (اختر واحدة)</label>
+          <input type="hidden" id="wlNeed" value="توفير وقت كتابة الأنظمة وحساب السعرات" />
+          <div class="poll-chips">
+            <button type="button" class="poll-chip selected" onclick="selectPollNeed(this, 'توفير وقت كتابة الأنظمة وحساب السعرات')">توفير وقت كتابة الأنظمة وحساب السعرات</button>
+            <button type="button" class="poll-chip" onclick="selectPollNeed(this, 'تصدير كتيّب PDF باسمي ولوجو عيادتي')">تصدير كتيّب PDF باسمي ولوجو عيادتي</button>
+            <button type="button" class="poll-chip" onclick="selectPollNeed(this, 'فحص التحاليل الطبية وتعارضات الأدوية')">فحص التحاليل الطبية وتعارضات الأدوية</button>
+            <button type="button" class="poll-chip" onclick="selectPollNeed(this, 'استمارة تقييم ومتابعة أونلاين للمرضى')">استمارة تقييم ومتابعة أونلاين للمرضى</button>
+            <button type="button" class="poll-chip" onclick="selectPollNeed(this, 'إدارة فريق أخصائيين في مركز تغذية')">إدارة فريق أخصائيين في مركز تغذية</button>
           </div>
         </div>
-        <button id="wlSubmitBtn" type="submit" class="btn-primary" style="width:100%; margin-top:16px; font-size:16px;">
-          تأكيد الحجز المبدئي والحصول على خصم 50%
+
+        <div style="margin-top:14px;">
+          <label>رأيك في المنصة أو أي ميزة تود إضافتها؟ (اختياري)</label>
+          <textarea id="wlFeedback" rows="3" placeholder="شاركنا رأيك أو تقييمك لفكرة المنصة..."></textarea>
+        </div>
+
+        <button id="wlSubmitBtn" type="submit" class="btn-primary" style="width:100%; margin-top:18px; font-size:16px; padding:14px;">
+          تأكيد الحجز المبدئي واستلام كود الخصم 50%
         </button>
       </form>
 
       <div id="wlSuccessBox" class="success-box">
-        <h3 id="wlSuccessTitle" style="margin:0 0 8px; color:#6ee7b7; font-size:20px;">تم تسجيل حجزك المبدئي بنجاح!</h3>
+        <h3 id="wlSuccessTitle" style="margin:0 0 8px; color:#6ee7b7; font-size:21px;">تم تسجيل حجزك المبدئي بنجاح!</h3>
         <p id="wlSuccessDesc" style="margin:0 0 10px; color:#e2e8f0; font-size:14px;">
-          شكراً لاهتمامك بمنصة <b>Calora</b>. احتفظ بكود الخصم الفريد الخاص بك (صالح <b>لاستخدام واحد فقط</b> بخصم <b>50%</b> عند الاشتراك):
+          شكراً لمشاركتك في استطلاع رأي <b>Calora</b>. احتفظ بكود الخصم الفريد الخاص بك (صالح <b>لاستخدام واحد فقط</b> بخصم <b>50%</b> عند الاشتراك):
         </p>
         <div id="wlPromoCodeOut" class="promo-code">—</div>
         <p style="margin:8px 0 0; color:var(--muted); font-size:13px;">
@@ -223,23 +431,43 @@
     </section>
   </div>
 
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">&#10005;</button>
+    <img id="lightboxImg" src="" alt="تكبير الصورة" onclick="event.stopPropagation()" />
+  </div>
+
   <script>
-    // رابط Google Apps Script Web App لحفظ الحجوزات وتوليد كود خصم فريد ومنع التكرار:
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzvylHnM7z1XnLF3nvoLxbFcIZwOy2BUqQKlAiHEi1xvZQS6DrES7osvNutewhMuTrTvw/exec";
 
     const SLIDES = [
-      { img: "./previews/dashboard.png", cap: "لوحة التحكم اليومية: متابعة المرضى، التنبيهات الطبية، ومواعيد المتابعة." },
+      { img: "./previews/dashboard.png", cap: "لوحة التحكم اليومية: متابعة المرضى، التنبيهات الطبية، ومواعيد المتابعة الدورية." },
       { img: "./previews/calculator.png", cap: "حاسبة الاحتياجات: 19+ معادلة طبية للبالغين والأطفال والحوامل والمرضعات." },
       { img: "./previews/clinical_safety.png", cap: "الأمان الطبي: فحص التحاليل الحرجة وتداخلات الأدوية والأطعمة تلقائياً." },
-      { img: "./previews/plans.png", cap: "محرر الخطط وكتيّب PDF: 661+ صنف مصري مع دمج الأصناف وتصدير PDF باسمك." }
+      { img: "./previews/plans.png", cap: "محرر الخطط وكتيّب PDF: 661+ صنف مصري مع دمج الأصناف وتصدير PDF باسمك." },
+      { img: "./previews/libraries.png", cap: "الموسوعة والمكتبات: 661+ صنف غذائي + المرجع الطبي الشامل والمكملات." }
     ];
 
     function showSlide(i, btn) {
       const s = SLIDES[i];
       document.getElementById("slideImg").src = s.img;
       document.getElementById("slideCap").textContent = s.cap;
-      document.querySelectorAll(".preview-box .btn-outline").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".preview-shell .btn-outline").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    function selectPollNeed(btn, val) {
+      document.getElementById("wlNeed").value = val;
+      document.querySelectorAll(".poll-chip").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
     }
 
     function pickPlan(val) {
