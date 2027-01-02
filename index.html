@@ -414,8 +414,8 @@
             </ul>
           </div>
           <div class="pdf-actions-row" style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="./Calora_Sample_7Day_Plan.pdf" target="_blank" class="btn-primary" style="flex:1;">فتح الكتيّب الكامل (7 أيام PDF)</a>
-            <a href="./Calora_Sample_7Day_Plan.pdf" download="Calora_Sample_7Day_Plan.pdf" class="btn-secondary" style="flex:1;">تحميل ملف الـ PDF</a>
+            <a href="./Calora_Sample_7Day_Plan.pdf?v=20270102" target="_blank" class="btn-primary" style="flex:1;">فتح الكتيّب الكامل (7 أيام PDF)</a>
+            <a href="./Calora_Sample_7Day_Plan.pdf?v=20270102" download="Calora_Sample_7Day_Plan.pdf" class="btn-secondary" style="flex:1;">تحميل ملف الـ PDF</a>
           </div>
         </div>
       </div>
@@ -877,13 +877,13 @@
       const fallback = document.getElementById("pdfFallbackFrame");
       if (!window.pdfjsLib) {
         if (loading) loading.style.display = "none";
-        if (fallback) { fallback.src = "./Calora_Sample_7Day_Plan.pdf#view=FitH"; fallback.style.display = "block"; }
+        if (fallback) { fallback.src = "./Calora_Sample_7Day_Plan.pdf?v=20270102#view=FitH"; fallback.style.display = "block"; }
         document.getElementById("pdfPageInfo").textContent = "معاينة PDF";
         return;
       }
       try {
         pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-        _pdfDoc = await pdfjsLib.getDocument("./Calora_Sample_7Day_Plan.pdf").promise;
+        _pdfDoc = await pdfjsLib.getDocument("./Calora_Sample_7Day_Plan.pdf?v=20270102").promise;
         await renderPdfPage(1);
         window.addEventListener("resize", () => {
           clearTimeout(_pdfResizeTimer);
@@ -891,7 +891,7 @@
         });
       } catch (_) {
         if (loading) loading.style.display = "none";
-        if (fallback) { fallback.src = "./Calora_Sample_7Day_Plan.pdf#view=FitH"; fallback.style.display = "block"; }
+        if (fallback) { fallback.src = "./Calora_Sample_7Day_Plan.pdf?v=20270102#view=FitH"; fallback.style.display = "block"; }
         document.getElementById("pdfPageInfo").textContent = "معاينة PDF";
       }
     }
